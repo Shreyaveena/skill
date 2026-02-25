@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Profile - Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="container">
+
+    <!-- User Info -->
+    <div class="card">
+        <h2>👤 {{ user.name }}</h2>
+        <p style="color:#777;">📧 {{ user.email }}</p>
+        <p style="color:#aaa; font-size:0.85rem;">Member since: {{ user.created_at.strftime('%B %Y') }}</p>
+
+        {% if reviews %}
+            <div class="mt-10">
+                <span class="avg-rating">★ {{ avg_rating }}</span>
+                <span style="color:#aaa; font-size:0.9rem;"> / 5 &nbsp; ({{ reviews|length }} review{{ 's' if reviews|length != 1 }})</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Their Skills -->
+    <div class="card">
+        <h2>🎯 Skills</h2>
+        {% if skills %}
+            <div class="skills-grid">
+                {% for skill in skills %}
+                    <div class="skill-tag">
+                        <div class="skill-name">{{ skill.skill_name }}</div>
+                        <div class="skill-cat">📁 {{ skill.category }}</div>
+                        <div class="skill-prof">Level: {{ skill.proficiency }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-msg">No skills listed yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Reviews -->
+    <div class="card">
+        <h2>⭐ Reviews</h2>
+        {% if reviews %}
+            {% for review in reviews %}
+                <div class="request-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <strong>{{ review.reviewer_name }}</strong>
+                        <span class="stars">
+                            {% for i in range(review.rating) %}★{% endfor %}
+                            {% for i in range(5 - review.rating) %}☆{% endfor %}
+                        </span>
+                    </div>
+                    {% if review.comment %}
+                        <p style="color:#555; font-size:0.92rem;">{{ review.comment }}</p>
+                    {% endif %}
+                    <p style="color:#aaa; font-size:0.8rem; margin-top:6px;">
+                        {{ review.created_at.strftime('%d %b %Y') }}
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-msg">No reviews yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

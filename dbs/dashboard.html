@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin-bottom:24px; color:#2c3e50;">👋 Welcome, {{ session.user_name }}!</h1>
+
+    <!-- ===== MY SKILLS ===== -->
+    <div class="card">
+        <h2>🎯 My Skills</h2>
+        {% if my_skills %}
+            <div class="skills-grid">
+                {% for skill in my_skills %}
+                    <div class="skill-tag">
+                        <div class="skill-name">{{ skill.skill_name }}</div>
+                        <div class="skill-cat">📁 {{ skill.category }}</div>
+                        <div class="skill-prof">Level: {{ skill.proficiency }}</div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty-msg">You haven't added any skills yet.</p>
+        {% endif %}
+        <div class="mt-20">
+            <a href="{{ url_for('add_skill') }}" class="btn btn-primary btn-small">+ Add a Skill</a>
+        </div>
+    </div>
+
+    <!-- ===== INCOMING REQUESTS ===== -->
+    <div class="card">
+        <h2>📬 Incoming Exchange Requests</h2>
+        {% if incoming_requests %}
+            {% for req in incoming_requests %}
+                <div class="request-card">
+                    <div class="request-header">
+                        From: <strong>{{ req.sender_name }}</strong>
+                        <span class="status-badge status-{{ req.status }}">{{ req.status }}</span>
+                    </div>
+                    <div class="request-skills">
+                        🟢 They offer: <strong>{{ req.offered_skill }}</strong>
+                        &nbsp;|&nbsp;
+                        🔵 They want: <strong>{{ req.requested_skill }}</strong>
+                    </div>
+                    <!-- Accept / Reject buttons -->
+                    <a href="{{ url_for('update_request', request_id=req.request_id, status='Accepted') }}"
+                       class="btn btn-success btn-small">✓ Accept</a>
+                    <a href="{{ url_for('update_request', request_id=req.request_id, status='Rejected') }}"
+                       class="btn btn-danger btn-small" style="margin-left:8px;">✗ Reject</a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-msg">No pending requests right now.</p>
+        {% endif %}
+    </div>
+
+    <!-- ===== SENT REQUESTS ===== -->
+    <div class="card">
+        <h2>📤 My Sent Requests</h2>
+        {% if sent_requests %}
+            {% for req in sent_requests %}
+                <div class="request-card">
+                    <div class="request-header">
+                        To: <strong>{{ req.receiver_name }}</strong>
+                        <span class="status-badge status-{{ req.status }}">{{ req.status }}</span>
+                    </div>
+                    <div class="request-skills">
+                        🟢 I offer: <strong>{{ req.offered_skill }}</strong>
+                        &nbsp;|&nbsp;
+                        🔵 I want: <strong>{{ req.requested_skill }}</strong>
+                    </div>
+                    <!-- Show Review button only for accepted exchanges -->
+                    {% if req.status == 'Accepted' %}
+                        <a href="{{ url_for('review', request_id=req.request_id) }}"
+                           class="btn btn-primary btn-small">⭐ Leave Review</a>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-msg">You haven't sent any requests yet.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

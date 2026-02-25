@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Browse Users - Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin-bottom:24px; color:#2c3e50;">👥 Browse Users</h1>
+    <p style="color:#666; margin-bottom:20px;">Find someone to exchange skills with!</p>
+
+    {% if users %}
+        {% for user in users %}
+            <div class="user-card">
+                <div>
+                    <h3>{{ user.name }}</h3>
+                    <p>{{ user.email }}</p>
+                    <!-- Show their skills -->
+                    {% if user.skills %}
+                        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                            {% for skill in user.skills %}
+                                <span style="background:#eafaf1; border:1px solid #a9dfbf; padding:4px 10px; border-radius:20px; font-size:0.82rem; color:#1e8449;">
+                                    {{ skill.skill_name }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p style="color:#aaa; font-size:0.88rem; font-style:italic;">No skills listed yet.</p>
+                    {% endif %}
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+                    <a href="{{ url_for('send_request', receiver_id=user.user_id) }}"
+                       class="btn btn-primary btn-small">🤝 Request Exchange</a>
+                    <a href="{{ url_for('profile', user_id=user.user_id) }}"
+                       class="btn btn-secondary btn-small">👁 View Profile</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p class="empty-msg text-center">No other users registered yet. Invite someone!</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

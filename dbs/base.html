@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Skill Exchange{% endblock %}</title>
+    <!--
+        HOW CSS CONNECTS TO FLASK:
+        url_for('static', filename='style.css') → Flask looks in the /static folder
+        and returns the correct URL automatically.
+    -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar - shown on every page (it's in the base template) -->
+<nav>
+    <a href="{{ url_for('home') }}" class="logo">🔄 Skill Exchange</a>
+    <div>
+        {% if session.user_id %}
+            <!-- Logged in: show dashboard links -->
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('browse') }}">Browse Users</a>
+            <a href="{{ url_for('add_skill') }}">Add Skill</a>
+            <a href="{{ url_for('profile', user_id=session.user_id) }}">My Profile</a>
+            <a href="{{ url_for('logout') }}">Logout ({{ session.user_name }})</a>
+        {% else %}
+            <!-- Not logged in: show login/register -->
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- Flash Messages: shown after form submissions -->
+<div class="flash-messages">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<!--
+    JINJA2 TEMPLATE BLOCKS:
+    Each page "extends" this base.html and fills in the "content" block below.
+    This avoids repeating nav/footer on every page.
+-->
+{% block content %}{% endblock %}
+
+</body>
+</html>

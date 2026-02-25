@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Send Request - Skill Exchange{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card" style="max-width: 560px; margin: 0 auto;">
+        <h2>🤝 Send Exchange Request to {{ receiver.name }}</h2>
+        <p style="color:#666; margin-bottom:20px;">Choose what you'll offer and what you'd like in return.</p>
+
+        {% if not my_skills %}
+            <p style="color:#e74c3c; font-weight:600;">
+                ⚠️ You need to add skills to your profile before sending a request.
+            </p>
+            <a href="{{ url_for('add_skill') }}" class="btn btn-primary mt-10">Add Skills First</a>
+        {% elif not their_skills %}
+            <p style="color:#e74c3c; font-weight:600;">
+                ⚠️ This user has no skills listed yet — nothing to request!
+            </p>
+            <a href="{{ url_for('browse') }}" class="btn btn-secondary mt-10">← Back to Browse</a>
+        {% else %}
+            <form action="" method="POST">
+                <!-- What I offer -->
+                <div class="form-group">
+                    <label for="offered_skill_id">🟢 Skill I will OFFER (from my skills)</label>
+                    <select id="offered_skill_id" name="offered_skill_id" required>
+                        <option value="">-- Select a skill you can teach --</option>
+                        {% for skill in my_skills %}
+                            <option value="{{ skill.skill_id }}">{{ skill.skill_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- What I want -->
+                <div class="form-group">
+                    <label for="requested_skill_id">🔵 Skill I want to LEARN (from their skills)</label>
+                    <select id="requested_skill_id" name="requested_skill_id" required>
+                        <option value="">-- Select a skill you want to learn --</option>
+                        {% for skill in their_skills %}
+                            <option value="{{ skill.skill_id }}">{{ skill.skill_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">Send Request</button>
+            </form>
+        {% endif %}
+
+        <div class="divider"></div>
+        <a href="{{ url_for('browse') }}" class="btn btn-secondary btn-small">← Back to Browse</a>
+    </div>
+</div>
+{% endblock %}

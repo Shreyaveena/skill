@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Welcome - Skill Exchange{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<div class="hero">
+    <h1>🔄 Skill Exchange System</h1>
+    <p>Share what you know. Learn what you don't. Connect with people to trade skills!</p>
+    {% if not session.user_id %}
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary" style="margin-left:10px;">Login</a>
+    {% else %}
+        <a href="{{ url_for('browse') }}" class="btn btn-primary">Browse Users</a>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="container">
+    <div class="features">
+        <div class="feature-box">
+            <div class="icon">📝</div>
+            <h3>Register</h3>
+            <p>Create your free account and build your skill profile.</p>
+        </div>
+        <div class="feature-box">
+            <div class="icon">🎯</div>
+            <h3>Add Skills</h3>
+            <p>List the skills you can teach others.</p>
+        </div>
+        <div class="feature-box">
+            <div class="icon">🤝</div>
+            <h3>Exchange</h3>
+            <p>Send exchange requests to other users.</p>
+        </div>
+        <div class="feature-box">
+            <div class="icon">⭐</div>
+            <h3>Review</h3>
+            <p>Rate your experience and help the community grow.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
